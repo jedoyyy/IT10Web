@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log In</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+      background:
+        radial-gradient(at 88% 12%, #fcfbe3 0px, transparent 50%),
+        radial-gradient(at 15% 20%, #f39be0 0px, transparent 55%),
+        radial-gradient(at 70% 88%, #3c79f5 0px, transparent 55%),
+        linear-gradient(135deg, #f39de0, #c88ef2, #487ef5);
+      transition: 0.4s;
+    }
+    .card {
+      background: white;
+      width: 340px;
+      padding: 30px 26px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.15);
+      text-align: center;
+      transition: 0.3s;
+    }
+    .logo {
+      width: 52px; height: 52px; line-height: 52px;
+      margin: 0 auto 8px; border-radius: 50%;
+      background: #1877f2; color: white;
+      font-size: 32px; font-weight: bold;
+      transition: 0.3s;
+    }
+    h2 { color: #1877f2; font-size: 18px; margin: 0 0 18px; }
+    label { display: block; text-align: left; font-size: 12px; color: #1877f2; margin-bottom: 4px; }
+    input {
+      width: 100%; box-sizing: border-box;
+      padding: 9px 13px; margin-bottom: 14px;
+      border: 1px solid #ccc; border-radius: 18px; outline: none;
+    }
+    button {
+      width: 130px; padding: 9px;
+      border: none; border-radius: 18px;
+      background: #1877f2; color: white;
+      font-weight: bold; cursor: pointer;
+    }
+    a { display: block; margin-top: 12px; font-size: 12px; color: #1877f2; text-decoration: none; }
+    #msg { margin-top: 10px; font-size: 13px; font-weight: bold; }
+
+    body.ok { background: #bbf7d0; }
+    .card.ok { border-color: #16a34a; transform: scale(1.03); }
+    .card.ok .logo, .card.ok button { background: #16a34a; }
+
+    body.err { background: #fecaca; }
+    .card.err { border-color: #dc2626; animation: shake 0.3s; }
+    .card.err .logo, .card.err button { background: #dc2626; }
+
+    @keyframes shake {
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div class="logo" id="logo">f</div>
+    <h2>Log In</h2>
+
+    <form id="loginForm">
+      <label>Username/Email</label>
+      <input type="text" id="user" placeholder="sample" required>
+
+      <label>Password</label>
+      <input type="password" id="pass" placeholder="••••" required>
+
+      <button type="submit">Log In</button>
+    </form>
+
+    <a href="#" id="forgot">Forget Password?</a>
+    <p id="msg"></p>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>
